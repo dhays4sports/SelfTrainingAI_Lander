@@ -1,0 +1,326 @@
+<!-- / (root) — SelfTraining.ai one-screen holding page
+     Matches your ecosystem: ChatSurface dark minimal + “operated by AgentPowered”
+     Drop in as /index.html
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SelfTraining.ai — Research in progress</title>
+  <meta name="description" content="SelfTraining.ai — autonomous learning systems. Research in progress. Operated by AgentPowered." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://selftraining.ai/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SelfTraining.ai" />
+  <meta property="og:description" content="Autonomous learning systems — research in progress. Operated by AgentPowered." />
+  <meta property="og:url" content="https://selftraining.ai/" />
+  <!-- Optional: add og.png later -->
+  <!-- <meta property="og:image" content="https://selftraining.ai/og.png" /> -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons (optional, add files later) -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b0b0c" />
+
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --panel:#111114;
+      --ink:#f5f5f7;
+
+      --muted:rgba(245,245,247,.70);
+      --muted2:rgba(245,245,247,.55);
+      --line:rgba(245,245,247,.12);
+
+      /* ChatSurface green; keep consistent across your network */
+      --accent:#23d18b;
+
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --max: 980px;
+
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --track:.14em;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html, body{ width:100%; height:100%; }
+    body{
+      background:
+        radial-gradient(1200px 600px at 50% 0%, rgba(35,209,139,.10), transparent 60%),
+        radial-gradient(900px 500px at 10% 30%, rgba(35,209,139,.07), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      padding: 28px 20px 54px;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ opacity:.92; }
+
+    .wrap{ max-width: var(--max); margin:0 auto; min-height:100%; display:flex; flex-direction:column; }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 10px 6px 18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:baseline;
+      gap:10px;
+      letter-spacing:-0.01em;
+      font-weight:650;
+      white-space:nowrap;
+    }
+
+    /* Node dot + halo (ties back to ChatSurface visual language) */
+    .sig{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(35,209,139,.12);
+      transform: translateY(-1px);
+    }
+
+    .toplink{
+      font-size:12px;
+      letter-spacing: var(--track);
+      text-transform: uppercase;
+      color: var(--muted2);
+      padding: 10px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .toplink:hover{ border-color: var(--line); color: var(--muted); }
+
+    main{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero{
+      width:100%;
+      margin-top: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 22px 22px;
+    }
+
+    .kicker{
+      font-size:12px;
+      letter-spacing: var(--track);
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 10px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .kdot{
+      width:7px; height:7px; border-radius:999px;
+      background: rgba(35,209,139,.85);
+      box-shadow: 0 0 0 3px rgba(35,209,139,.12);
+    }
+
+    h1{
+      font-size: clamp(30px, 4.3vw, 50px);
+      line-height: 1.10;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      max-width: 28ch;
+    }
+
+    .lede{
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+      max-width: 86ch;
+    }
+
+    .rail{
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+    }
+
+    .panel{
+      border: 1px solid rgba(245,245,247,.10);
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+      padding: 16px;
+    }
+
+    .panelTitle{
+      font-size:12px;
+      letter-spacing: var(--track);
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 12px;
+    }
+
+    .bullets{
+      margin:0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    .bullets li{ margin-bottom: 8px; }
+    .bullets li:last-child{ margin-bottom: 0; }
+
+    .side p{
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .ctaRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245,245,247,.14);
+      background: rgba(255,255,255,.02);
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .btn:hover{ border-color: rgba(35,209,139,.35); }
+    .btn.primary{
+      border-color: rgba(35,209,139,.38);
+      background: rgba(35,209,139,.08);
+    }
+
+    .fineprint{
+      margin-top: 12px;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 90ch;
+    }
+
+    footer{
+      margin-top: 14px;
+      text-align:center;
+      color: var(--muted2);
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(245,245,247,.10);
+    }
+
+    @media (max-width: 860px){
+      .rail{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px){
+      body{ padding: 22px 16px 48px; }
+      .hero{ padding: 26px 18px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="SelfTraining.ai">
+        <span class="sig" aria-hidden="true"></span>
+        <span>SelfTraining.ai</span>
+      </div>
+
+      <!-- Optional: point to AgentPowered or ChatSurface. Keep minimal. -->
+      <a class="toplink" href="https://agentpowered.com/" rel="noopener">
+        AgentPowered →
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Hero">
+        <div class="kicker">
+          <span class="kdot" aria-hidden="true"></span>
+          <span>Autonomous learning systems · research in progress</span>
+        </div>
+
+        <h1>Training that compounds.</h1>
+
+        <p class="lede">
+          SelfTraining.ai is a reserved capability surface for long-horizon work on self-improving agent systems.
+          No product claims. No public roadmap.
+        </p>
+
+        <div class="rail" aria-label="Panels">
+          <div class="panel" aria-label="What it is">
+            <div class="panelTitle">What this is</div>
+            <ul class="bullets">
+              <li>Exploration of automated skill acquisition and evaluation loops.</li>
+              <li>Interfaces for safe iteration, auditability, and constraint tracking.</li>
+              <li>Alignment-first framing — usefulness without runaway behavior.</li>
+            </ul>
+
+            <div class="fineprint">
+              This page exists to reserve identity and reduce confusion.
+            </div>
+          </div>
+
+          <aside class="panel side" aria-label="Operator">
+            <div class="panelTitle">Operator</div>
+            <p>
+              Operated by <strong>AgentPowered</strong>.
+            </p>
+            <p>
+              If you’re a serious builder/operator and want to discuss a private collaboration,
+              reach out with context and authority.
+            </p>
+
+            <div class="ctaRow" aria-label="Calls to action">
+              <a class="btn primary" href="mailto:contact@agentpowered.com?subject=SelfTraining.ai%20—%20Private%20inquiry">Private inquiry →</a>
+              <a class="btn" href="https://chatsurface.com/" rel="noopener">ChatSurface network</a>
+            </div>
+
+            <div class="fineprint">
+              Qualified counterparties only · NDA available upon request.
+            </div>
+          </aside>
+        </div>
+
+        <footer>
+          Operated by AgentPowered · no public roadmap · reserved identity
+        </footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
